@@ -1,0 +1,5 @@
+server.cjs
+*.py
+*.cjs
+assets/clients-page5.png
+assets/drive/manifest.json

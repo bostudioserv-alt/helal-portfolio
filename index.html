@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdelrahman Helal — 2D Graphic Designer &amp; Visualizer Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gelasio:wght@400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #050505;
+    --bg-black: #000000;
+    --bg-well: #0e0e0e;
+    --bg-card: #151515;
+    --ink: #f5f5f3;
+    --ink-muted: #9b9b97;
+    --ink-white: #ffffff;
+    --hairline: rgba(170, 170, 170, 0.28);
+    --hairline-strong: rgba(245, 245, 243, 0.45);
+    --accent-filter: #e9b263;
+    --accent-menu: #de8c39;
+    --accent-num: #e4a641;
+    --ghost: #0d0d0d;
+    --pill-bg: rgba(36, 36, 36, 0.62);
+    --gutter: 4%;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; font-weight: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+  img { display: block; width: 100%; height: auto; }
+
+  /* Scroll Progress Hairline */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-menu), var(--accent-filter));
+    z-index: 950;
+    pointer-events: none;
+    transition: width 80ms linear;
+  }
+
+  /* Ambient Pointer Glow */
+  .cursor-aura {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(222, 140, 57, 0.085) 0%, rgba(233, 178, 99, 0.03) 38%, transparent 72%);
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  body.has-pointer .cursor-aura { opacity: 1; }
+
+  .container {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Header — STRICTLY ZERO LOGO, ZERO MONOGRAM, ZERO WORDMARK */
+  .site-header {
+    position: relative;
+    z-index: 50;
+    height: 136px;
+    padding-top: 22px;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    background: radial-gradient(120% 140% at 50% 0%, #30332c 0%, #25201b 35%, #080808 75%, #050505 100%);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .menu-trigger-text {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    letter-spacing: 0.4px;
+    color: var(--ink);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: flex-start;
+    padding-top: 2px;
+    transition: color 180ms ease;
+  }
+
+  .menu-trigger-text:hover { color: var(--accent-filter); }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin-top: -10px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    color: var(--ink);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    transition: color 180ms ease;
+  }
+
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 11px;
+    width: 100%;
+    height: 1px;
+    background-color: var(--accent-filter);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-links a:hover { color: var(--accent-filter); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .menu-circle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--accent-menu);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+    will-change: transform;
+  }
+
+  .menu-circle-btn:hover { transform: scale(1.08); background-color: var(--accent-filter); }
+
+  .menu-circle-btn span {
+    display: block;
+    width: 15px;
+    height: 1px;
+    background-color: var(--bg-page);
+    transition: transform 200ms ease;
+  }
+
+  .menu-circle-btn:hover span:first-child { transform: translateX(2px); }
+  .menu-circle-btn:hover span:last-child { transform: translateX(-2px); }
+
+  .featured-pill {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--pill-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    padding: 9px 18px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: pillFadeIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 160ms forwards;
+    transition: border-color 200ms ease, color 200ms ease;
+  }
+
+  .featured-pill:hover { border-color: rgba(233, 178, 99, 0.5); color: var(--accent-filter); }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-filter);
+    animation: pulseDot 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+  }
+
+  @keyframes pillFadeIn { to { opacity: 1; } }
+
+  /* Fullscreen Navigation Drawer */
+  .mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(5, 5, 5, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-menu-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+  .mobile-menu-overlay a {
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    color: var(--ink);
+    transform: translateY(16px);
+    opacity: 0;
+    transition: color 180ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease;
+  }
+
+  .mobile-menu-overlay.is-open a { transform: translateY(0); opacity: 1; }
+  .mobile-menu-overlay.is-open a:nth-of-type(1) { transition-delay: 60ms; }
+  .mobile-menu-overlay.is-open a:nth-of-type(2) { transition-delay: 110ms; }
+  .mobile-menu-overlay.is-open a:nth-of-type(3) { transition-delay: 160ms; }
+  .mobile-menu-overlay.is-open a:nth-of-type(4) { transition-delay: 210ms; }
+  .mobile-menu-overlay a:hover { color: var(--accent-filter); }
+
+  .mobile-menu-close {
+    position: absolute;
+    top: 24px;
+    right: var(--gutter);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    transition: border-color 180ms ease, color 180ms ease, transform 200ms ease;
+  }
+
+  .mobile-menu-close:hover { border-color: var(--accent-filter); color: var(--accent-filter); transform: rotate(90deg); }
+
+  /* Hero */
+  .hero {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: start;
+  }
+
+  .hero-left { display: flex; flex-direction: column; padding-top: 16px; }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--accent-num);
+    margin-bottom: 18px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: riseDiscipline 600ms cubic-bezier(0.22, 1, 0.36, 1) 80ms forwards;
+  }
+
+  .hero-greeting {
+    font-size: 60px;
+    line-height: 69px;
+    font-weight: 300;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+  }
+
+  .line-mask { overflow: hidden; display: block; }
+
+  .line-inner {
+    display: block;
+    transform: translateY(108%);
+    animation: uncoverLine 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .line-inner.delay-1 { animation-delay: 80ms; }
+  .line-inner.delay-2 { animation-delay: 200ms; }
+
+  @keyframes uncoverLine { to { transform: translateY(0); } }
+
+  .hero-disciplines { margin-top: 90px; display: flex; flex-direction: column; }
+
+  .hero-disciplines span {
+    font-size: 56px;
+    line-height: 70px;
+    font-weight: 300;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: riseDiscipline 680ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transition: color 220ms ease, transform 220ms ease;
+    cursor: default;
+  }
+
+  .hero-disciplines span:hover { color: var(--accent-filter); transform: translateX(8px); }
+  .hero-disciplines span:nth-child(1) { animation-delay: 460ms; }
+  .hero-disciplines span:nth-child(2) { animation-delay: 560ms; }
+  .hero-disciplines span:nth-child(3) { animation-delay: 660ms; }
+
+  @keyframes riseDiscipline { to { opacity: 1; transform: translateY(0); } }
+
+  .hero-scroll-cue {
+    margin-top: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    opacity: 0;
+    animation: pillFadeIn 600ms ease 820ms forwards;
+    transition: color 180ms ease;
+  }
+
+  .hero-scroll-cue:hover { color: var(--accent-filter); }
+  .hero-scroll-arrow { display: inline-block; animation: floatDown 1.8s ease-in-out infinite; }
+
+  @keyframes floatDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  .hero-photo-frame {
+    width: 100%;
+    height: 700px;
+    border-radius: 20px;
+    background-color: var(--bg-black);
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .hero-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.06);
+    animation: uncoverPhoto 1000ms cubic-bezier(0.16, 1, 0.3, 1) 240ms forwards;
+    will-change: transform;
+  }
+
+  @keyframes uncoverPhoto {
+    to { clip-path: inset(0 0 0 0); transform: scale(1); }
+  }
+
+  /* Vision Statement */
+  .vision { margin-top: 105px; margin-bottom: 84px; }
+
+  .vision-heading {
+    font-size: 60px;
+    line-height: 69px;
+    font-weight: 300;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+  }
+
+  .vision-copy {
+    margin-top: 22px;
+    max-width: 640px;
+    font-size: 13px;
+    line-height: 21px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 550ms ease 180ms, transform 550ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  }
+
+  .vision.is-visible .vision-copy { opacity: 1; transform: translateY(0); }
+
+  .scroll-line-inner {
+    display: block;
+    transform: translateY(108%);
+    transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .vision.is-visible .scroll-line-inner.d1 { transform: translateY(0); }
+  .vision.is-visible .scroll-line-inner.d2 { transform: translateY(0); transition-delay: 120ms; }
+
+  /* Featured Clients Infinite Marquee with REAL PDF PNG LOGOS */
+  .client-strip-wrap {
+    width: 100%;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    overflow: hidden;
+    position: relative;
+    padding: 46px 0;
+    z-index: 2;
+    background-color: #000000;
+  }
+
+  .client-strip-wrap::before,
+  .client-strip-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 110px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .client-strip-wrap::before { left: 0; background: linear-gradient(90deg, #000000 0%, transparent 100%); }
+  .client-strip-wrap::after { right: 0; background: linear-gradient(270deg, #000000 0%, transparent 100%); }
+
+  .client-marquee {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 34s linear infinite;
+  }
+
+  .client-strip-wrap:hover .client-marquee { animation-play-state: paused; }
+
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .client-track {
+    display: flex;
+    align-items: center;
+    gap: 88px;
+    padding-right: 88px;
+  }
+
+  .client-logo-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 62px;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+    opacity: 0.86;
+  }
+
+  .client-logo-item:hover {
+    transform: translateY(-3px) scale(1.06);
+    opacity: 1;
+  }
+
+  .client-logo-item img {
+    height: 54px;
+    width: auto;
+    max-width: 190px;
+    object-fit: contain;
+  }
+
+  .client-logo-item.is-short img {
+    height: 28px;
+  }
+
+  /* Services */
+  .services {
+    margin-top: 84px;
+    margin-bottom: 96px;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: start;
+  }
+
+  .services-copy-col { padding-right: 40px; }
+
+  .services-intro {
+    max-width: 450px;
+    font-size: 13px;
+    line-height: 21px;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .services-tools { margin-top: 32px; font-size: 12px; line-height: 20px; font-weight: 300; color: var(--ink-muted); }
+
+  .tools-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+  .tool-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: border-color 200ms ease, color 200ms ease;
+  }
+
+  .tool-badge strong { color: var(--accent-num); font-weight: 500; }
+  .tool-badge:hover { border-color: var(--accent-filter); }
+
+  .services-rows { width: 100%; }
+
+  .service-row {
+    position: relative;
+    padding: 32px 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    transition: padding-left 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-row:hover { padding-left: 12px; }
+  .service-row-left { display: flex; align-items: baseline; }
+
+  .service-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--hairline-strong);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .service-row:last-child::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--hairline-strong);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+  }
+
+  .services.is-visible .service-row:nth-child(1)::before { transform: scaleX(1); transition-delay: 0ms; }
+  .services.is-visible .service-row:nth-child(2)::before { transform: scaleX(1); transition-delay: 120ms; }
+  .services.is-visible .service-row:nth-child(3)::before { transform: scaleX(1); transition-delay: 240ms; }
+  .services.is-visible .service-row:last-child::after { transform: scaleX(1); }
+
+  .service-num { width: 24px; font-size: 12px; line-height: 14px; font-weight: 400; color: var(--accent-num); flex-shrink: 0; }
+
+  .service-name {
+    margin-left: 16px;
+    font-size: 36px;
+    line-height: 41px;
+    font-weight: 300;
+    letter-spacing: -1px;
+    color: var(--ink);
+    transform: translateY(12px);
+    opacity: 0;
+    transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1), opacity 540ms ease, color 200ms ease;
+  }
+
+  .service-row:hover .service-name { color: var(--accent-filter); }
+  .service-count { font-size: 12px; color: var(--ink-muted); transition: color 200ms ease; }
+  .service-row:hover .service-count { color: var(--ink); }
+
+  .services.is-visible .service-row:nth-child(1) .service-name { transform: translateY(0); opacity: 1; transition-delay: 80ms; }
+  .services.is-visible .service-row:nth-child(2) .service-name { transform: translateY(0); opacity: 1; transition-delay: 200ms; }
+  .services.is-visible .service-row:nth-child(3) .service-name { transform: translateY(0); opacity: 1; transition-delay: 320ms; }
+
+  /* Work Section Header & Sticky Filter Bar */
+  .work-section { width: 100%; }
+  .hairline-full { width: 100%; height: 1px; background-color: var(--hairline-strong); }
+
+  .work-intro {
+    padding-top: 35px;
+    padding-bottom: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: start;
+  }
+
+  .work-intro-title {
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+  }
+
+  .work-intro-copy {
+    max-width: 600px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 300;
+    letter-spacing: -0.2px;
+    color: var(--ink-muted);
+  }
+
+  .filter-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background-color: rgba(5, 5, 5, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--hairline-strong);
+    border-bottom: 1px solid var(--hairline-strong);
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .filter-tab {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 300;
+    letter-spacing: -0.3px;
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 22px;
+    position: relative;
+    z-index: 2;
+    transition: color 240ms ease;
+  }
+
+  .filter-tab.is-active { color: var(--bg-page); font-weight: 400; }
+
+  .filter-indicator {
+    position: absolute;
+    background-color: var(--accent-filter);
+    border-radius: 22px;
+    z-index: 1;
+    transition: left 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1), top 280ms cubic-bezier(0.22, 1, 0.36, 1), height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .filter-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.6px;
+  }
+
+  /* DIRECT EDITORIAL PORTFOLIO STREAM (PDF-Style Full Presentation Inline) */
+  .portfolio-stream {
+    display: flex;
+    flex-direction: column;
+    gap: 110px;
+    margin-top: 64px;
+  }
+
+  .project-chapter {
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 92px;
+    transition: opacity 320ms ease;
+    scroll-margin-top: 90px;
+  }
+
+  .project-chapter.is-hidden { display: none; }
+
+  .project-chapter.is-filtering-in {
+    animation: chapterFadeIn 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes chapterFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Chapter Hero Band — mirrors exact PDF hero spread */
+  .chapter-hero-band {
+    background-color: var(--bg-black);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 300ms ease, box-shadow 360ms ease;
+  }
+
+  .chapter-hero-band:hover {
+    border-color: rgba(233, 178, 99, 0.36);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+  }
+
+  .chapter-split {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+    gap: 44px;
+    padding: 36px 48px;
+  }
+
+  .chapter-key-visual {
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--bg-black);
+    max-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .chapter-key-visual img {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+    transition: opacity 820ms cubic-bezier(0.16, 1, 0.3, 1), transform 820ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, opacity;
+  }
+
+  .chapter-hero-band.is-visible .chapter-key-visual img {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: subtleFloat 6s ease-in-out infinite 1s;
+  }
+
+  @keyframes subtleFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .chapter-meta-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    opacity: 0;
+    transform: translateX(22px);
+    transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1) 120ms, transform 720ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+  }
+
+  .chapter-hero-band.is-visible .chapter-meta-col {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .chapter-kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--accent-num);
+  }
+
+  .chapter-kicker-line {
+    width: 36px;
+    height: 1px;
+    background-color: var(--accent-num);
+  }
+
+  .chapter-title {
+    font-size: 48px;
+    line-height: 54px;
+    font-weight: 300;
+    letter-spacing: -1.4px;
+    color: var(--ink-white);
+  }
+
+  .chapter-subtitle {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--accent-filter);
+    font-weight: 300;
+  }
+
+  .chapter-story {
+    font-size: 15px;
+    line-height: 25px;
+    color: var(--ink);
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  .chapter-tags {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chapter-tag {
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    color: var(--ink-muted);
+  }
+
+  /* Direct Full-Width Portfolio Slides / Plates Inline */
+  .chapter-plates {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .plate-item {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: var(--bg-black);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: zoom-in;
+    opacity: 0;
+    transform: translateY(34px) scale(0.98);
+    transition: opacity 760ms cubic-bezier(0.16, 1, 0.3, 1), transform 760ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease, box-shadow 300ms ease;
+    will-change: transform, opacity;
+  }
+
+  .plate-item.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .plate-item:hover {
+    border-color: rgba(233, 178, 99, 0.42);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+  }
+
+  .plate-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .plate-item:hover img {
+    transform: scale(1.018);
+  }
+
+  /* Optional multi-post square gallery row when raw social shots exist */
+  .raw-posts-row {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .raw-post-frame {
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--bg-black);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    aspect-ratio: 1 / 1;
+    cursor: zoom-in;
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+    transition: opacity 680ms cubic-bezier(0.16, 1, 0.3, 1), transform 680ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease;
+  }
+
+  .raw-post-frame.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .raw-post-frame:nth-child(2).is-visible { transition-delay: 90ms; }
+  .raw-post-frame:nth-child(3).is-visible { transition-delay: 180ms; }
+
+  .raw-post-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .raw-post-frame:hover { border-color: rgba(233, 178, 99, 0.42); }
+  .raw-post-frame:hover img { transform: scale(1.045); }
+
+  /* Drive Campaign Native-Aspect Visual Grid (No Cropping) */
+  .drive-grid {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .drive-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--bg-black);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    cursor: zoom-in;
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+    transition: opacity 680ms cubic-bezier(0.16, 1, 0.3, 1), transform 680ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 280ms ease;
+    will-change: transform, opacity;
+  }
+
+  .drive-card.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+  .drive-card:nth-child(3n+2).is-visible { transition-delay: 80ms; }
+  .drive-card:nth-child(3n).is-visible { transition-delay: 160ms; }
+
+  .drive-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .drive-card:hover {
+    border-color: rgba(233, 178, 99, 0.45);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
+  }
+
+  .drive-card:hover img { transform: scale(1.035); }
+
+  .drive-card:hover .plate-caption-bar {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .plate-caption-bar {
+    position: absolute;
+    bottom: 14px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .plate-item:hover .plate-caption-bar,
+  .raw-post-frame:hover .plate-caption-bar {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .plate-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: rgba(5, 5, 5, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(8px);
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    color: var(--ink);
+  }
+
+  /* Lightbox Zoom Loupe Modal (for full-screen inspection when desired) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.94);
+    backdrop-filter: blur(14px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+
+  .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+
+  .modal-zoom-wrap {
+    max-width: 92vw;
+    max-height: 90vh;
+    position: relative;
+    transform: scale(0.96);
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .modal-backdrop.is-open .modal-zoom-wrap { transform: scale(1); }
+
+  .modal-zoom-wrap img {
+    max-width: 92vw;
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .modal-close {
+    position: fixed;
+    top: 22px;
+    right: 28px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(20, 20, 20, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1010;
+    transition: background-color 180ms ease, transform 200ms ease;
+  }
+
+  .modal-close:hover { background-color: var(--accent-menu); color: var(--bg-page); transform: rotate(90deg); }
+
+  /* Contact Footer */
+  .contact-footer { margin-top: 110px; padding-bottom: 24px; position: relative; }
+
+  .ghost-word {
+    position: relative;
+    margin-left: 22%;
+    margin-top: -36px;
+    font-size: 120px;
+    line-height: 132px;
+    font-weight: 300;
+    letter-spacing: -4px;
+    color: var(--ghost);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .contact-headline {
+    position: relative;
+    z-index: 1;
+    margin-top: -92px;
+    font-size: 58px;
+    line-height: 67px;
+    font-weight: 300;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+  }
+
+  .lets-talk-link {
+    color: var(--accent-menu);
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    will-change: transform;
+    transition: color 180ms ease;
+  }
+
+  .lets-talk-link:hover { color: var(--accent-filter); }
+  .lets-talk-arrow { display: inline-block; transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .lets-talk-link:hover .lets-talk-arrow { transform: translateX(8px); }
+
+  .contact-grid {
+    margin-top: 110px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: end;
+  }
+
+  .contact-rows { width: 100%; }
+
+  .contact-row {
+    border-top: 1px solid var(--hairline-strong);
+    padding: 28px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    line-height: 19px;
+    font-weight: 300;
+    color: var(--ink);
+    transition: color 180ms ease, padding-left 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .contact-row:last-child { border-bottom: 1px solid var(--hairline-strong); }
+  .contact-row:hover { color: var(--accent-filter); padding-left: 8px; }
+  .contact-value { letter-spacing: 0.3px; color: var(--ink-muted); transition: color 180ms ease; }
+  .contact-row:hover .contact-value { color: var(--accent-filter); }
+
+  .closing-photo-frame {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 480px;
+    border-radius: 20px;
+    background-color: var(--bg-black);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .closing-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+
+  .copyright {
+    margin-top: 48px;
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 300;
+    color: var(--ink-muted);
+    padding-bottom: 24px;
+  }
+
+  /* Responsive: <= 1100px */
+  @media (max-width: 1100px) {
+    .hero-photo-frame { height: 560px; }
+    .hero-greeting, .hero-disciplines span { font-size: 42px; line-height: 51px; }
+    .vision-heading { font-size: 46px; line-height: 54px; }
+    .contact-headline { font-size: 44px; line-height: 52px; margin-top: -70px; }
+    .ghost-word { font-size: 88px; line-height: 98px; }
+    .chapter-split { grid-template-columns: 1fr; padding: 28px; }
+    .chapter-title { font-size: 38px; line-height: 44px; }
+  }
+
+  /* Responsive: <= 760px */
+  @media (max-width: 760px) {
+    .cursor-aura { display: none; }
+    .nav-links { display: none; }
+    .featured-pill { top: 88px; left: 50%; }
+    .hero, .services, .work-intro, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+    .raw-posts-row, .drive-grid { grid-template-columns: 1fr; }
+    .hero-photo-frame { height: 460px; }
+    .hero-disciplines { margin-top: 44px; }
+    .hero-greeting, .hero-disciplines span, .vision-heading, .contact-headline { font-size: 34px; line-height: 41px; }
+    .ghost-word { font-size: 60px; line-height: 68px; margin-left: 0; }
+    .contact-headline { margin-top: -48px; }
+    .chapter-split { padding: 20px; }
+    .chapter-title { font-size: 30px; line-height: 36px; }
+    .filter-count { width: 100%; margin-left: 0; }
+    .portfolio-stream { gap: 72px; }
+    .project-chapter { padding-bottom: 56px; }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+    .cursor-aura { display: none !important; }
+    .client-marquee { animation: none !important; }
+    .line-inner, .scroll-line-inner, .hero-disciplines span, .hero-eyebrow, .hero-scroll-cue, .service-name,
+    .chapter-key-visual img, .chapter-meta-col, .plate-item, .raw-post-frame, .drive-card {
+      transform: none !important; opacity: 1 !important;
+    }
+    .hero-photo-frame img { clip-path: none !important; transform: none !important; }
+    .service-row::before, .service-row:last-child::after { transform: scaleX(1) !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Header: Clean minimal navigation ONLY (ZERO logo/monogram/wordmark) -->
+  <header class="site-header">
+    <button type="button" class="menu-trigger-text" id="menuOpenText">Menu</button>
+
+    <a href="#clients" class="featured-pill">
+      <span class="pill-dot" aria-hidden="true"></span>
+      <span>Featured Clients</span>
+    </a>
+
+    <div class="header-right">
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="menu-circle-btn magnetic" id="menuOpenBtn" aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fullscreen Navigation Drawer -->
+  <div class="mobile-menu-overlay" id="mobileMenu" aria-hidden="true">
+    <button type="button" class="mobile-menu-close" id="menuCloseBtn" aria-label="Close navigation menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <a href="#work" class="drawer-link">Work</a>
+    <a href="#services" class="drawer-link">Services</a>
+    <a href="#about" class="drawer-link">About</a>
+    <a href="#contact" class="drawer-link">Contact</a>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container" id="about">
+      <div class="hero-left">
+        <div class="hero-eyebrow">2D Graphic Designer &middot; Visualizer Designer</div>
+        <h1 class="hero-greeting">
+          <span class="line-mask"><span class="line-inner delay-1">Abdelrahman Helal —</span></span>
+          <span class="line-mask"><span class="line-inner delay-2">Creating Visual Stories.</span></span>
+        </h1>
+        <div class="hero-disciplines">
+          <span>Visual Design</span>
+          <span>Print Design</span>
+          <span>Logo Design</span>
+        </div>
+        <a href="#work" class="hero-scroll-cue">
+          <span>Scroll through portfolio</span>
+          <span class="hero-scroll-arrow">&darr;</span>
+        </a>
+      </div>
+
+      <div class="hero-photo-frame" id="heroPhotoFrame">
+        <img src="./assets/portrait.jpg" alt="Portrait of Abdelrahman Helal in a black turtleneck against a dark studio backdrop">
+      </div>
+    </section>
+
+    <!-- Vision Statement -->
+    <section class="vision container reveal-on-scroll">
+      <h2 class="vision-heading">
+        <span class="line-mask"><span class="scroll-line-inner d1">Creating Visual Stories</span></span>
+        <span class="line-mask"><span class="scroll-line-inner d2">that Speak.</span></span>
+      </h2>
+      <p class="vision-copy">
+        I'm a passionate Visualizer Designer with 4 years of experience, a keen eye for aesthetics, and a deep love for creative expression—specializing in transforming ideas into captivating visual experiences across graphic design, illustration, and motion graphics.
+      </p>
+    </section>
+
+    <!-- Featured Clients Infinite Marquee with REAL EXTRACTED LOGOS -->
+    <section class="client-strip-wrap reveal-on-scroll" id="clients" aria-label="Featured Clients">
+      <div class="client-marquee">
+        <div class="client-track">
+          <div class="client-logo-item is-short"><img src="./assets/client-band2-1.png" alt="WIXSANA client logo"></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-2.png" alt="1 WIN Beyond Essence client logo"></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-3.png" alt="DEPLAN Agency client logo"></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-4.png" alt="ROLA client logo"></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-5.png" alt="Design Art client logo"></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-6.png" alt="Mahafil Al Musk client logo"></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-7.png" alt="ATWAJ client logo"></div>
+        </div>
+        <div class="client-track" aria-hidden="true">
+          <div class="client-logo-item is-short"><img src="./assets/client-band2-1.png" alt=""></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-2.png" alt=""></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-3.png" alt=""></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-4.png" alt=""></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-5.png" alt=""></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-6.png" alt=""></div>
+          <div class="client-logo-item"><img src="./assets/client-band2-7.png" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services container reveal-on-scroll" id="services">
+      <div class="services-copy-col">
+        <p class="services-intro">
+          I bring ideas to life with bold creative solutions, crafting unique designs that captivate and leave a lasting impression across social campaigns, editorial print, and brand identities.
+        </p>
+        <div class="services-tools">
+          <div>Primary Toolkit</div>
+          <div class="tools-badges">
+            <span class="tool-badge"><strong>Ps</strong> Adobe Photoshop</span>
+            <span class="tool-badge"><strong>Ai</strong> Adobe Illustrator</span>
+            <span class="tool-badge"><strong>Ae</strong> Adobe After Effects</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-rows">
+        <div class="service-row">
+          <div class="service-row-left">
+            <span class="service-num">01</span>
+            <span class="service-name">Visual Design</span>
+          </div>
+          <span class="service-count">25 Campaigns</span>
+        </div>
+        <div class="service-row">
+          <div class="service-row-left">
+            <span class="service-num">02</span>
+            <span class="service-name">Print Design</span>
+          </div>
+          <span class="service-count">TIA Commercial</span>
+        </div>
+        <div class="service-row">
+          <div class="service-row-left">
+            <span class="service-num">03</span>
+            <span class="service-name">Logo Design</span>
+          </div>
+          <span class="service-count">6 Brand Identities</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Showcase (Full Direct Presentation like PDF) -->
+    <section class="work-section container" id="work">
+      <div class="hairline-full"></div>
+
+      <div class="work-intro">
+        <h2 class="work-intro-title">Portfolio Archive — Full Direct Presentation</h2>
+        <p class="work-intro-copy">
+          Every project is presented directly below just as curated in the portfolio book—scroll smoothly through hero key visuals, social media campaign boards, print spreads, and logo construction sheets. Click any artwork plate to enlarge full-screen.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter projects by discipline">
+        <div class="filter-indicator" id="filterIndicator"></div>
+        <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-tab" data-filter="Visual Design" role="tab" aria-selected="false">Visual Design</button>
+        <button type="button" class="filter-tab" data-filter="Print Design" role="tab" aria-selected="false">Print Design</button>
+        <button type="button" class="filter-tab" data-filter="Logo Design" role="tab" aria-selected="false">Logo Design</button>
+        <span class="filter-count" id="filterCount">27 Chapters</span>
+      </div>
+
+      <div class="portfolio-stream" id="portfolioStream">
+
+        <!-- 01 ROLA -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/rola-card.jpg" alt="ROLA key visual paint bucket with dynamic color splashes" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>01 &middot; Visual Design &middot; KSA</span></div>
+                <h3 class="chapter-title">ROLA</h3>
+                <div class="chapter-subtitle">Painting and Finishing Service &middot; Saudi Arabia</div>
+                <p class="chapter-story">ROLA provides high-quality interior and exterior finishing solutions, merging creativity with craftsmanship. We crafted a vivid social media campaign highlighting excellence, color harmony, and transforming spaces into statements of precision.</p>
+                <div class="chapter-tags"><span class="chapter-tag">Social Campaign</span><span class="chapter-tag">Key Visual</span><span class="chapter-tag">KSA</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="raw-posts-row">
+            <div class="raw-post-frame reveal-on-scroll zoomable" data-src="./assets/rola-raw-1.jpg" data-alt="ROLA social visual: بريشة فنان"><img src="./assets/rola-raw-1.jpg" alt="ROLA social visual: بريشة فنان" loading="lazy"></div>
+            <div class="raw-post-frame reveal-on-scroll zoomable" data-src="./assets/rola-raw-2.jpg" data-alt="ROLA social visual: تحفة فنية"><img src="./assets/rola-raw-2.jpg" alt="ROLA social visual: تحفة فنية" loading="lazy"></div>
+            <div class="raw-post-frame reveal-on-scroll zoomable" data-src="./assets/rola-raw-3.jpg" data-alt="ROLA social visual: كن شريك روله"><img src="./assets/rola-raw-3.jpg" alt="ROLA social visual: كن شريك روله" loading="lazy"></div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/rola-grid.jpg" data-alt="ROLA portfolio presentation grid 1"><img src="./assets/rola-grid.jpg" alt="ROLA portfolio presentation grid 1" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">ROLA — Social Campaign Grid I</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/rola-grid-b.jpg" data-alt="ROLA portfolio presentation grid 2"><img src="./assets/rola-grid-b.jpg" alt="ROLA portfolio presentation grid 2" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">ROLA — Social Campaign Grid II</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 02 Win Perfumes -->
+        <article class="project-chapter" id="win-perfumes" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/win-card.jpg" alt="Win Perfumes packaging hero key visual" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>02 &middot; Visual Design &middot; EG</span></div>
+                <h3 class="chapter-title">Win Perfumes</h3>
+                <div class="chapter-subtitle">High-Copy Fragrances &middot; Egypt</div>
+                <p class="chapter-story">Crafted sales-driven social visuals capturing luxury fragrance storytelling, bold black-and-cream offers, and tactile product styling that engage fragrance enthusiasts.</p>
+                <div class="chapter-tags"><span class="chapter-tag">18 Social Visuals</span><span class="chapter-tag">Fragrance</span><span class="chapter-tag">Egypt</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="raw-posts-row">
+            <div class="raw-post-frame reveal-on-scroll zoomable" data-src="./assets/win-raw-1.jpg" data-alt="Win Perfumes Baccarat Rouge social design"><img src="./assets/win-raw-1.jpg" alt="Win Perfumes Baccarat Rouge" loading="lazy"></div>
+            <div class="raw-post-frame reveal-on-scroll zoomable" data-src="./assets/win-raw-2.jpg" data-alt="Win Perfumes Sauvage Dior social design"><img src="./assets/win-raw-2.jpg" alt="Win Perfumes Sauvage Dior" loading="lazy"></div>
+            <div class="raw-post-frame reveal-on-scroll zoomable" data-src="./assets/win-raw-3.jpg" data-alt="Win Perfumes Good Girl social design"><img src="./assets/win-raw-3.jpg" alt="Win Perfumes Good Girl" loading="lazy"></div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/win-grid.jpg" data-alt="Win Perfumes portfolio board 1"><img src="./assets/win-grid.jpg" alt="Win Perfumes portfolio board 1" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Win Perfumes — Campaign Board I</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/win-grid-b.jpg" data-alt="Win Perfumes portfolio board 2"><img src="./assets/win-grid-b.jpg" alt="Win Perfumes portfolio board 2" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Win Perfumes — Campaign Board II</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 03 DEPLAN -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/deplan-card.jpg" alt="DEPLAN neon target dart key visual" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>03 &middot; Visual Design &middot; KSA</span></div>
+                <h3 class="chapter-title">DEPLAN</h3>
+                <div class="chapter-subtitle">Digital Marketing Agency &middot; Saudi Arabia</div>
+                <p class="chapter-story">Futuristic, dynamic social media concepts that reflect innovation, bold digital positioning, and strategic problem-solving across technology-forward marketing services.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/deplan-grid.jpg" data-alt="DEPLAN campaign visual suite"><img src="./assets/deplan-grid.jpg" alt="DEPLAN campaign visual suite" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">DEPLAN — Visual Showcase</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 04 ATM Capital -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/atm-card.jpg" alt="ATM Capital golden bull and bear visual" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>04 &middot; Visual Design &middot; EG</span></div>
+                <h3 class="chapter-title">ATM Capital</h3>
+                <div class="chapter-subtitle">Forex &amp; Stock Market Services &middot; Egypt</div>
+                <p class="chapter-story">Distinctive collage-style social artwork blending golden market metaphors with educational clarity for traders and financial decision-makers.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/atm-grid.jpg" data-alt="ATM Capital collage series 1"><img src="./assets/atm-grid.jpg" alt="ATM Capital collage series 1" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">ATM Capital — Series I</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/atm-grid-b.jpg" data-alt="ATM Capital collage series 2"><img src="./assets/atm-grid-b.jpg" alt="ATM Capital collage series 2" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">ATM Capital — Series II</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 05 7 ROADS -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/7roads-card.jpg" alt="7 Roads holographic code symbol key visual" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>05 &middot; Visual Design &middot; EG</span></div>
+                <h3 class="chapter-title">7 ROADS</h3>
+                <div class="chapter-subtitle">Educational Institution &middot; Egypt</div>
+                <p class="chapter-story">High-energy educational visuals engineered to spark curiosity across tech tracks, coding bootcamps, and career development initiatives.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/7roads-grid.jpg" data-alt="7 Roads course posters 1"><img src="./assets/7roads-grid.jpg" alt="7 Roads course posters 1" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">7 ROADS — Series I</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/7roads-grid-b.jpg" data-alt="7 Roads course posters 2"><img src="./assets/7roads-grid-b.jpg" alt="7 Roads course posters 2" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">7 ROADS — Series II</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 06 DR. NEHAD ELSHATBY -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/drnehad-card.jpg" alt="Dr. Nehad Elshatby glowing 3D spine key visual" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>06 &middot; Visual Design &middot; EG</span></div>
+                <h3 class="chapter-title">Dr. Nehad Elshatby</h3>
+                <div class="chapter-subtitle">Rheumatologist &amp; Orthopedic Specialist &middot; Egypt</div>
+                <p class="chapter-story">Educational and clinical awareness campaigns combining medical precision, anatomical clarity, and empathetic healthcare storytelling.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/drnehad-grid.jpg" data-alt="Dr. Nehad Elshatby medical visuals 1"><img src="./assets/drnehad-grid.jpg" alt="Dr. Nehad Elshatby medical visuals 1" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Dr. Nehad Elshatby — Series I</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/drnehad-grid-b.jpg" data-alt="Dr. Nehad Elshatby medical visuals 2"><img src="./assets/drnehad-grid-b.jpg" alt="Dr. Nehad Elshatby medical visuals 2" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Dr. Nehad Elshatby — Series II</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 07 ARD ALRAYAN & LEEN -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/ardalrayan-card.jpg" alt="Ard Alrayan gourmet culinary campaign" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>07 &middot; Visual Design &middot; UAE / EG</span></div>
+                <h3 class="chapter-title">Ard Alrayan &amp; Leen</h3>
+                <div class="chapter-subtitle">Artisan Butcher (UAE) &amp; Culinary Foods (EG)</div>
+                <p class="chapter-story">Mouth-watering F&amp;B campaign compositions highlighting quality cuts, rich textures, natural honey, and authentic family dining.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/ardalrayan-1.jpg" data-alt="Ard Alrayan food visuals 1"><img src="./assets/ardalrayan-1.jpg" alt="Ard Alrayan food visuals 1" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Ard Alrayan — Campaign I</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/ardalrayan-2.jpg" data-alt="Ard Alrayan food visuals 2"><img src="./assets/ardalrayan-2.jpg" alt="Ard Alrayan food visuals 2" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Ard Alrayan — Campaign II</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/leen.jpg" data-alt="Leen Foods campaign showcase"><img src="./assets/leen.jpg" alt="Leen Foods campaign showcase" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Leen Foods — Social Series</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 08 ATWAJ -->
+        <article class="project-chapter" id="atwaj" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/atwaj-card.jpg" alt="ATWAJ traditional mabkhara incense key visual" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>08 &middot; Visual Design &middot; KSA</span></div>
+                <h3 class="chapter-title">ATWAJ</h3>
+                <div class="chapter-subtitle">Incense and Oud Brand &middot; Saudi Arabia</div>
+                <p class="chapter-story">Rich agarwood and luxury incense visuals capturing Arabian heritage, warm gold typography, and sensory allure in every burn.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/atwaj-grid.jpg" data-alt="ATWAJ incense campaign series"><img src="./assets/atwaj-grid.jpg" alt="ATWAJ incense campaign series" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">ATWAJ — Campaign Board</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 09 WIXSANA -->
+        <article class="project-chapter" id="wixana" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/wixsana-card.jpg" alt="WIXSANA Saudi Founding Day campaign" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>09 &middot; Visual Design &middot; KSA</span></div>
+                <h3 class="chapter-title">WIXSANA</h3>
+                <div class="chapter-subtitle">Smart &amp; Practical Devices &middot; Saudi Arabia</div>
+                <p class="chapter-story">Saudi Founding Day promotional series marrying Diriyah adobe architecture with smart lifestyle gadgets and high-conversion Arabic typography.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/wixsana-grid.jpg" data-alt="WIXSANA Saudi Founding Day campaign grid"><img src="./assets/wixsana-grid.jpg" alt="WIXSANA Saudi Founding Day campaign grid" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">WIXSANA — Saudi Founding Day Series</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 10 KHUYOT AL ZAAFARAN -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/saffron-card.jpg" alt="Khuyot Al Zaafaran five-color luxury saffron packaging" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>10 &middot; Visual Design &middot; KSA</span></div>
+                <h3 class="chapter-title">Khuyot Al Zaafaran</h3>
+                <div class="chapter-subtitle">Pure Red Saffron &middot; Saudi Arabia</div>
+                <p class="chapter-story">Seasonal Ramadan gifting banners and five-edition luxury box showcases highlighting purity, vibrancy, and Saudi elegance.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/saffron-grid.jpg" data-alt="Khuyot Al Zaafaran wide banners"><img src="./assets/saffron-grid.jpg" alt="Khuyot Al Zaafaran wide banners" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Khuyot Al Zaafaran — Promotional Banners</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/saffron-grid-b.jpg" data-alt="Khuyot Al Zaafaran Ramadan box variants"><img src="./assets/saffron-grid-b.jpg" alt="Khuyot Al Zaafaran Ramadan box variants" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Khuyot Al Zaafaran — Gift Editions</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 11 DESIGN ART -->
+        <article class="project-chapter" id="design-art" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/designart-card.jpg" alt="Design Art contemporary sculptural coffee table" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>11 &middot; Visual Design &middot; KSA</span></div>
+                <h3 class="chapter-title">Design Art</h3>
+                <div class="chapter-subtitle">Contemporary Furniture &middot; Saudi Arabia</div>
+                <p class="chapter-story">Cohesive architectural banners, modular catalog templates, and clean specification cards tailored to contemporary sculptural interiors.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/designart-grid.jpg" data-alt="Design Art wide interior banners"><img src="./assets/designart-grid.jpg" alt="Design Art wide interior banners" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Design Art — Lifestyle Banners</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/designart-grid-b.jpg" data-alt="Design Art modular square catalog templates"><img src="./assets/designart-grid-b.jpg" alt="Design Art modular square catalog templates" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Design Art — Product Grid</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 12 NEW AGE -->
+        <article class="project-chapter" id="new-age" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/newage-card.jpg" alt="New Age aviation and cloud visual" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>12 &middot; Visual Design &middot; EG</span></div>
+                <h3 class="chapter-title">New Age</h3>
+                <div class="chapter-subtitle">Travel &amp; Tourism &middot; Egypt</div>
+                <p class="chapter-story">Modern destination storytelling pairing custom travel iconography with vibrant social media posters and seasonal flight packages.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/newage-grid.jpg" data-alt="New Age travel service cards and icon suite"><img src="./assets/newage-grid.jpg" alt="New Age travel service cards and icon suite" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">New Age — Identity &amp; Service Cards</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/newage-grid-b.jpg" data-alt="New Age social media travel posters"><img src="./assets/newage-grid-b.jpg" alt="New Age social media travel posters" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">New Age — Social Posters</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 13 MAHAFIL AL MUSK -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/mahafil-card.jpg" alt="Mahafil Al Musk crystal bottle and floral drops" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>13 &middot; Visual Design &middot; KSA</span></div>
+                <h3 class="chapter-title">Mahafil Al Musk</h3>
+                <div class="chapter-subtitle">Musk &amp; Perfumes &middot; Saudi Arabia</div>
+                <p class="chapter-story">Refined pastel compositions celebrating fine musk essences and signature crystal bottles across aspirational social campaigns.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/mahafil-grid.jpg" data-alt="Mahafil Al Musk fragrance social suite"><img src="./assets/mahafil-grid.jpg" alt="Mahafil Al Musk fragrance social suite" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Mahafil Al Musk — Visual Board</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 14 FAKHR AL ARAB -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/fakhr-card.jpg" alt="Fakhr Al Arab blue and gold oud box" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>14 &middot; Visual Design &middot; KSA</span></div>
+                <h3 class="chapter-title">Fakhr Al Arab</h3>
+                <div class="chapter-subtitle">Musk, Oud &amp; Incense &middot; Saudi Arabia</div>
+                <p class="chapter-story">Regal cobalt blue and burnished gold visual direction featuring Ramadan banners, Saudi National Day tributes, and heritage oud storytelling.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/fakhr-grid.jpg" data-alt="Fakhr Al Arab social media squares"><img src="./assets/fakhr-grid.jpg" alt="Fakhr Al Arab social media squares" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Fakhr Al Arab — Social Suite</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/fakhr-grid-b.jpg" data-alt="Fakhr Al Arab wide heritage banners"><img src="./assets/fakhr-grid-b.jpg" alt="Fakhr Al Arab wide heritage banners" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Fakhr Al Arab — Seasonal Banners</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 15 WIXSANA — صار اللى ما قد صار -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>15 &middot; Visual Design &middot; WIXSANA</span></div>
+              <h3 class="chapter-title">صار اللى ما قد صار</h3>
+              <div class="chapter-subtitle">High-Impact Retail Launch &middot; WIXSANA</div>
+              <p class="chapter-story">Bold promotional campaign visuals crafted to spark viral anticipation around headline product reveals and launch-day offers.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/sar-elly-ma-qad-sar-01.jpg" data-alt="صار اللي ما قد صار 1"><img src="./assets/drive/sar-elly-ma-qad-sar-01.jpg" alt="صار اللي ما قد صار 1" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">صار اللى ما قد صار I</span><span class="plate-pill">Zoom</span></div></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/sar-elly-ma-qad-sar-02.jpg" data-alt="صار اللي ما قد صار 2"><img src="./assets/drive/sar-elly-ma-qad-sar-02.jpg" alt="صار اللي ما قد صار 2" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">صار اللى ما قد صار II</span><span class="plate-pill">Zoom</span></div></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/sar-elly-ma-qad-sar-03.jpg" data-alt="WIXSANA campaign visual"><img src="./assets/drive/sar-elly-ma-qad-sar-03.jpg" alt="WIXSANA campaign visual" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">WIXSANA Visual</span><span class="plate-pill">Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 16 MANUKA -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>16 &middot; Visual Design &middot; FMCG / Honey</span></div>
+              <h3 class="chapter-title">مانوكا &mdash; Manuka</h3>
+              <div class="chapter-subtitle">Umf Grade Grading &amp; Bundle Stories &middot; 6 Vertical Posters</div>
+              <p class="chapter-story">Rich golden grading campaigns (+5, +16, +22 UMF) and bundled assortment visuals showcasing natural purity and health authority.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/manuka-01.jpg" data-alt="Manuka +16"><img src="./assets/drive/manuka-01.jpg" alt="Manuka +16" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/manuka-02.jpg" data-alt="Manuka +22"><img src="./assets/drive/manuka-02.jpg" alt="Manuka +22" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/manuka-03.jpg" data-alt="Manuka +5"><img src="./assets/drive/manuka-03.jpg" alt="Manuka +5" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/manuka-04.jpg" data-alt="Manuka Bundle Assortment"><img src="./assets/drive/manuka-04.jpg" alt="Manuka Bundle" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/manuka-05.jpg" data-alt="Manuka +16 Variant"><img src="./assets/drive/manuka-05.jpg" alt="Manuka +16 Variant" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/manuka-06.jpg" data-alt="Manuka +22 Variant"><img src="./assets/drive/manuka-06.jpg" alt="Manuka +22 Variant" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 17 HOUSE OF BEAUTY -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>17 &middot; Visual Design &middot; Beauty &amp; Care</span></div>
+              <h3 class="chapter-title">House of Beauty</h3>
+              <div class="chapter-subtitle">Skincare &amp; Cosmetics Social Suite &middot; 6 Artboards</div>
+              <p class="chapter-story">Cohesive editorial beauty carousel and story visuals balancing soft studio lighting with clean product hierarchy.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/house-of-beauty-01.jpg" data-alt="House of Beauty Artboard 1"><img src="./assets/drive/house-of-beauty-01.jpg" alt="House of Beauty Artboard 1" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/house-of-beauty-02.jpg" data-alt="House of Beauty Artboard 2"><img src="./assets/drive/house-of-beauty-02.jpg" alt="House of Beauty Artboard 2" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/house-of-beauty-03.jpg" data-alt="House of Beauty Artboard 3"><img src="./assets/drive/house-of-beauty-03.jpg" alt="House of Beauty Artboard 3" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/house-of-beauty-04.jpg" data-alt="House of Beauty Artboard 4"><img src="./assets/drive/house-of-beauty-04.jpg" alt="House of Beauty Artboard 4" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/house-of-beauty-05.jpg" data-alt="House of Beauty Artboard 5"><img src="./assets/drive/house-of-beauty-05.jpg" alt="House of Beauty Artboard 5" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/house-of-beauty-06.jpg" data-alt="House of Beauty Story Artboard"><img src="./assets/drive/house-of-beauty-06.jpg" alt="House of Beauty Story Artboard" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 18 LIFESTYLE & ELECTRONICS (JPG CAMPAIGN) -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>18 &middot; Visual Design &middot; Home &amp; Fitness Tech</span></div>
+              <h3 class="chapter-title">Lifestyle &amp; Smart Appliances</h3>
+              <div class="chapter-subtitle">Product Offer Stories &middot; National Day, Fitness &amp; Care</div>
+              <p class="chapter-story">Conversion-driven vertical stories covering treadmills, exercise bikes, garment steamers, water dispensers, and oral care devices.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/jpg-campaign-01.jpg" data-alt="السير الرياضي"><img src="./assets/drive/jpg-campaign-01.jpg" alt="السير الرياضي" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/jpg-campaign-02.jpg" data-alt="اليوم الوطني"><img src="./assets/drive/jpg-campaign-02.jpg" alt="اليوم الوطني" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/jpg-campaign-03.jpg" data-alt="خيط الاسنان"><img src="./assets/drive/jpg-campaign-03.jpg" alt="خيط الاسنان" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/jpg-campaign-04.jpg" data-alt="دراجة رياضية"><img src="./assets/drive/jpg-campaign-04.jpg" alt="دراجة رياضية" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/jpg-campaign-05.jpg" data-alt="كواية عمودية"><img src="./assets/drive/jpg-campaign-05.jpg" alt="كواية عمودية" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/jpg-campaign-06.jpg" data-alt="مضخة مياه"><img src="./assets/drive/jpg-campaign-06.jpg" alt="مضخة مياه" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 19 LAST CALL CAMPAIGN II -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>19 &middot; Visual Design &middot; Khuyot Al Zaafaran</span></div>
+              <h3 class="chapter-title">النداء الأخير &mdash; الحملة الثانية</h3>
+              <div class="chapter-subtitle">Last Call Series II &middot; Saffron, Karak &amp; Coffee Editions</div>
+              <p class="chapter-story">Urgency-driven promotional stories ("الفرصة بتطير") spanning Arabic coffee, signature karak tea, and pure red saffron blends.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/last-call-2-01.jpg" data-alt="الفرصة بتطير"><img src="./assets/drive/last-call-2-01.jpg" alt="الفرصة بتطير" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/last-call-2-02.jpg" data-alt="القهوة"><img src="./assets/drive/last-call-2-02.jpg" alt="القهوة" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/last-call-2-03.jpg" data-alt="زعفران"><img src="./assets/drive/last-call-2-03.jpg" alt="زعفران" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/last-call-2-04.jpg" data-alt="كرك خيوط الزعفران"><img src="./assets/drive/last-call-2-04.jpg" alt="كرك خيوط الزعفران" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 20 LAST CALL CAMPAIGN I -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>20 &middot; Visual Design &middot; Khuyot Al Zaafaran</span></div>
+              <h3 class="chapter-title">النداء الأخير &mdash; الحملة الأولى</h3>
+              <div class="chapter-subtitle">Last Call Series I &middot; Trio Offers &amp; Super Saffron</div>
+              <p class="chapter-story">High-urgency multi-format campaign assets engineered for both 9:16 stories and 1:1 feed placements.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/last-call-1-02.jpg" data-alt="العرض الثلاثي"><img src="./assets/drive/last-call-1-02.jpg" alt="العرض الثلاثي" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/last-call-1-03.jpg" data-alt="النداء الأخير 2"><img src="./assets/drive/last-call-1-03.jpg" alt="النداء الأخير 2" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/last-call-1-04.jpg" data-alt="النداء الأخير 3"><img src="./assets/drive/last-call-1-04.jpg" alt="النداء الأخير 3" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/last-call-1-05.jpg" data-alt="النداء الأخير مربع"><img src="./assets/drive/last-call-1-05.jpg" alt="النداء الأخير مربع" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/last-call-1-06.jpg" data-alt="زعفران سوبر"><img src="./assets/drive/last-call-1-06.jpg" alt="زعفران سوبر" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 21 OFFERS -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>21 &middot; Visual Design &middot; Promotional Suite</span></div>
+              <h3 class="chapter-title">Saffron &amp; Bundle Offers</h3>
+              <div class="chapter-subtitle">12+12 Editions &middot; Red Gold Seasonal Campaigns</div>
+              <p class="chapter-story">Vibrant commercial offer suites tailored for e-commerce bundles ("12+12", "الذهب الأحمر", and triple-box sets).</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/offers-01.jpg" data-alt="12+12 Offer"><img src="./assets/drive/offers-01.jpg" alt="12+12 Offer" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/offers-02.jpg" data-alt="12 Saffron"><img src="./assets/drive/offers-02.jpg" alt="12 Saffron" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/offers-03.jpg" data-alt="12 Saffron Square"><img src="./assets/drive/offers-03.jpg" alt="12 Saffron Square" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/offers-04.jpg" data-alt="12 Box Offer"><img src="./assets/drive/offers-04.jpg" alt="12 Box Offer" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/offers-05.jpg" data-alt="الذهب الأحمر"><img src="./assets/drive/offers-05.jpg" alt="الذهب الأحمر" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/offers-06.jpg" data-alt="العرض الثلاثي مربع"><img src="./assets/drive/offers-06.jpg" alt="العرض الثلاثي مربع" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 22 OP2 PINK (SONBOL) -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>22 &middot; Visual Design &middot; Fashion / Back to School</span></div>
+              <h3 class="chapter-title">مريول سنبل &mdash; Op2 Pastel Pink</h3>
+              <div class="chapter-subtitle">Art Direction &amp; Social Carousel &middot; KSA</div>
+              <p class="chapter-story">Soft pastel-pink art direction combining low-angle studio photography with clean Arabic fashion typography for uniform collections.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/op2-pink-01.jpg" data-alt="Low angle direction"><img src="./assets/drive/op2-pink-01.jpg" alt="Low angle direction" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/op2-pink-02.jpg" data-alt="مريول سنبل Artboard 1"><img src="./assets/drive/op2-pink-02.jpg" alt="مريول سنبل Artboard 1" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/op2-pink-03.jpg" data-alt="مريول سنبل Artboard 2"><img src="./assets/drive/op2-pink-03.jpg" alt="مريول سنبل Artboard 2" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 23 PNG PACKAGING & BOX SUITE -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>23 &middot; Visual Design &middot; Product Showcase</span></div>
+              <h3 class="chapter-title">Packaging &amp; Product Highlights</h3>
+              <div class="chapter-subtitle">Box Presentation &amp; Standalone Product Visuals</div>
+              <p class="chapter-story">Focused e-commerce visuals spotlighting hero box editions, core bundles, and standalone SKUs with clean spotlight framing.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/png-campaign-01.jpg" data-alt="Box Showcase"><img src="./assets/drive/png-campaign-01.jpg" alt="Box Showcase" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/png-campaign-02.jpg" data-alt="الأساسي"><img src="./assets/drive/png-campaign-02.jpg" alt="الأساسي" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/png-campaign-03.jpg" data-alt="الإشارة"><img src="./assets/drive/png-campaign-03.jpg" alt="الإشارة" loading="lazy"></div>
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/png-campaign-04.jpg" data-alt="منتج على حدى"><img src="./assets/drive/png-campaign-04.jpg" alt="منتج على حدى" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 24 BRAVE -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>24 &middot; Visual Design &middot; Client Campaign</span></div>
+              <h3 class="chapter-title">Brave</h3>
+              <div class="chapter-subtitle">Vertical Campaign Design</div>
+              <p class="chapter-story">Bold vertical visual composition crafted for high-impact social feed visibility.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/brave-03.jpg" data-alt="Brave campaign visual"><img src="./assets/drive/brave-03.jpg" alt="Brave campaign visual" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 25 MODEL OFFER (PSD FOLDER VISUAL) -->
+        <article class="project-chapter" data-category="Visual Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 36px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>25 &middot; Visual Design &middot; Promotional Key Visual</span></div>
+              <h3 class="chapter-title">العرض الأصلي &mdash; Model Key Visual</h3>
+              <div class="chapter-subtitle">High-Resolution Key Visual Export</div>
+              <p class="chapter-story">Editorial product composition rendered directly from high-resolution studio production assets.</p>
+            </div>
+          </div>
+          <div class="drive-grid">
+            <div class="drive-card reveal-on-scroll zoomable" data-src="./assets/drive/psd-folder-02.jpg" data-alt="العرض الأصلي موديل"><img src="./assets/drive/psd-folder-02.jpg" alt="العرض الأصلي موديل" loading="lazy"></div>
+          </div>
+        </article>
+
+        <!-- 26 PRINT DESIGN — TIA COMMERCIAL -->
+        <article class="project-chapter" id="tia-commercial" data-category="Print Design">
+          <div class="chapter-hero-band reveal-on-scroll">
+            <div class="chapter-split">
+              <div class="chapter-key-visual">
+                <img src="./assets/tia-card.jpg" alt="TIA Commercial company profile mockup" loading="lazy">
+              </div>
+              <div class="chapter-meta-col">
+                <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>26 &middot; Print Design &middot; KSA</span></div>
+                <h3 class="chapter-title">TIA Commercial</h3>
+                <div class="chapter-subtitle">Company Profile &amp; Corporate Print &middot; Saudi Arabia</div>
+                <p class="chapter-story">Comprehensive bilingual company profile designed for print distribution across corporate partners and tenders in Saudi Arabia.</p>
+              </div>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/tia-print-1.jpg" data-alt="TIA Commercial profile stack spread"><img src="./assets/tia-print-1.jpg" alt="TIA Commercial profile stack spread" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">TIA Commercial — Cover &amp; Booklet Mockup</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/tia-print-2.jpg" data-alt="TIA Commercial interior print spread 1"><img src="./assets/tia-print-2.jpg" alt="TIA Commercial interior print spread 1" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">TIA Commercial — Interior Spread I</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/tia-print-2-b.jpg" data-alt="TIA Commercial interior print spread 2"><img src="./assets/tia-print-2-b.jpg" alt="TIA Commercial interior print spread 2" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">TIA Commercial — Interior Spread II</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+        <!-- 27 LOGO DESIGN — ALL 6 BRAND IDENTITY PLATES DISPLAYED DIRECTLY -->
+        <article class="project-chapter" data-category="Logo Design">
+          <div class="chapter-hero-band reveal-on-scroll" style="padding: 38px 48px;">
+            <div class="chapter-meta-col" style="opacity: 1; transform: none;">
+              <div class="chapter-kicker"><span class="chapter-kicker-line"></span><span>27 &middot; Logo Design &middot; 6 Brand Identities</span></div>
+              <h3 class="chapter-title">Logo Design &amp; Visual Identities</h3>
+              <p class="chapter-story">Complete vector identity plates showcasing bespoke Arabic calligraphy, fragrance crests, and modern tech marks for Khaldoun, 1 WIN Beyond Essence, Bahja, Kira, Brand Vision, and Owl Software.</p>
+            </div>
+          </div>
+          <div class="chapter-plates">
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/logo-overview.jpg" data-alt="Logo Design Showcase Grid Overview"><img src="./assets/logo-overview.jpg" alt="Logo Design Showcase Overview" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">Identity Showcase Overview</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/logo-khaldoun.jpg" data-alt="Khaldoun brand identity presentation plate"><img src="./assets/logo-khaldoun.jpg" alt="Khaldoun brand identity plate" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">01 &middot; خلدون (Khaldoun) Identity System</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/logo-1win.jpg" data-alt="1 WIN Beyond Essence identity plate"><img src="./assets/logo-1win.jpg" alt="1 WIN Beyond Essence identity plate" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">02 &middot; 1 WIN Beyond Essence</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/logo-bahja.jpg" data-alt="Bahja Perfumes identity plate"><img src="./assets/logo-bahja.jpg" alt="Bahja Perfumes identity plate" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">03 &middot; بهجة (Bahja Perfumes)</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/logo-kira.jpg" data-alt="Kira brand identity plate"><img src="./assets/logo-kira.jpg" alt="Kira brand identity plate" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">04 &middot; كيرا (Kira)</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/logo-brandvision.jpg" data-alt="Brand Vision agency identity plate"><img src="./assets/logo-brandvision.jpg" alt="Brand Vision agency identity plate" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">05 &middot; Brand Vision</span><span class="plate-pill">Click to Zoom</span></div></div>
+            <div class="plate-item reveal-on-scroll zoomable" data-src="./assets/logo-owl.jpg" data-alt="Owl Software brand identity plate"><img src="./assets/logo-owl.jpg" alt="Owl Software brand identity plate" loading="lazy"><div class="plate-caption-bar"><span class="plate-pill">06 &middot; Owl Software</span><span class="plate-pill">Click to Zoom</span></div></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer class="contact-footer container" id="contact">
+      <div class="ghost-word" id="ghostWord" aria-hidden="true">Let's Create</div>
+
+      <div class="contact-headline">
+        <div>Unleash your vision, let's connect</div>
+        <div>to create something extraordinary</div>
+        <div>
+          <a href="mailto:abduhelal0109@gmail.com" class="lets-talk-link magnetic">
+            <span class="lets-talk-arrow">&rarr;</span>
+            <span>Let's Talk</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-rows">
+          <a href="https://www.behance.net/abdosalah02" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span>Behance</span>
+            <span class="contact-value">@abdosalah02 &nearr;</span>
+          </a>
+          <a href="https://www.instagram.com/abdelrahmanhelal00" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span>Instagram</span>
+            <span class="contact-value">@abdelrahmanhelal00 &nearr;</span>
+          </a>
+          <a href="https://wa.me/201094769575" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span>WhatsApp / Phone</span>
+            <span class="contact-value">+20 109 476 9575 &nearr;</span>
+          </a>
+          <a href="mailto:abduhelal0109@gmail.com" class="contact-row">
+            <span>Email</span>
+            <span class="contact-value">abduhelal0109@gmail.com</span>
+          </a>
+        </div>
+
+        <div class="closing-photo-frame">
+          <img src="./assets/portrait.jpg" alt="Portrait of Abdelrahman Helal" loading="lazy">
+        </div>
+      </div>
+
+      <div class="copyright">
+        &copy; 2026 Abdelrahman Helal. All rights reserved.
+      </div>
+    </footer>
+  </main>
+
+  <!-- Optional Fullscreen Plate Zoom Loupe -->
+  <div class="modal-backdrop" id="zoomModal" role="dialog" aria-modal="true" aria-label="Image zoom preview" aria-hidden="true">
+    <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close zoom view">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="modal-zoom-wrap">
+      <img id="zoomImg" src="" alt="">
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+      // 1. Mobile / Fullscreen Menu Drawer
+      var menuOpenText = document.getElementById('menuOpenText');
+      var menuOpenBtn = document.getElementById('menuOpenBtn');
+      var menuCloseBtn = document.getElementById('menuCloseBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var drawerLinks = document.querySelectorAll('.drawer-link');
+      var zoomModal = document.getElementById('zoomModal');
+
+      function openMenu() {
+        mobileMenu.classList.add('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        if (!zoomModal.classList.contains('is-open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      if (menuOpenText) menuOpenText.addEventListener('click', openMenu);
+      if (menuOpenBtn) menuOpenBtn.addEventListener('click', openMenu);
+      if (menuCloseBtn) menuCloseBtn.addEventListener('click', closeMenu);
+      drawerLinks.forEach(function (link) { link.addEventListener('click', closeMenu); });
+
+      // 2. Smooth Pointer Aura & Magnetic Hover
+      if (hasFinePointer && !prefersReducedMotion) {
+        document.body.classList.add('has-pointer');
+        var aura = document.getElementById('cursorAura');
+        var targetX = window.innerWidth * 0.5;
+        var targetY = window.innerHeight * 0.3;
+        var curX = targetX;
+        var curY = targetY;
+
+        window.addEventListener('mousemove', function (e) {
+          targetX = e.clientX;
+          targetY = e.clientY;
+        }, { passive: true });
+
+        function renderAura() {
+          curX += (targetX - curX) * 0.12;
+          curY += (targetY - curY) * 0.12;
+          if (aura) {
+            aura.style.transform = 'translate(' + curX.toFixed(1) + 'px, ' + curY.toFixed(1) + 'px) translate(-50%, -50%)';
+          }
+          window.requestAnimationFrame(renderAura);
+        }
+        window.requestAnimationFrame(renderAura);
+
+        document.querySelectorAll('.magnetic').forEach(function (el) {
+          el.addEventListener('mousemove', function (e) {
+            var rect = el.getBoundingClientRect();
+            var dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
+            var dy = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
+            el.style.transform = 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px)';
+          });
+          el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+        });
+      }
+
+      // 3. Scroll Reveal Observer (Chapters, Hero Bands, Plates & Raw Posts)
+      var revealElements = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window && !prefersReducedMotion) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        revealElements.forEach(function (el) { observer.observe(el); });
+      } else {
+        revealElements.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // 4. Filter Tabs with Sliding Amber Indicator
+      var filterTabs = document.querySelectorAll('.filter-tab');
+      var filterIndicator = document.getElementById('filterIndicator');
+      var filterCount = document.getElementById('filterCount');
+      var chapters = Array.prototype.slice.call(document.querySelectorAll('.project-chapter'));
+
+      function moveIndicator(tab) {
+        if (!filterIndicator || !tab) return;
+        filterIndicator.style.left = tab.offsetLeft + 'px';
+        filterIndicator.style.top = tab.offsetTop + 'px';
+        filterIndicator.style.width = tab.offsetWidth + 'px';
+        filterIndicator.style.height = tab.offsetHeight + 'px';
+      }
+
+      var activeTab = document.querySelector('.filter-tab.is-active');
+      if (activeTab) {
+        moveIndicator(activeTab);
+        window.addEventListener('resize', function () {
+          var current = document.querySelector('.filter-tab.is-active');
+          if (current) moveIndicator(current);
+        });
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var filter = tab.getAttribute('data-filter');
+
+          filterTabs.forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+          moveIndicator(tab);
+
+          var visibleCount = 0;
+          chapters.forEach(function (chapter) {
+            chapter.classList.remove('is-filtering-in');
+            var cat = chapter.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              chapter.classList.remove('is-hidden');
+              chapter.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
+                el.classList.add('is-visible');
+              });
+              void chapter.offsetWidth;
+              chapter.classList.add('is-filtering-in');
+              visibleCount++;
+            } else {
+              chapter.classList.add('is-hidden');
+            }
+          });
+
+          if (filterCount) {
+            filterCount.textContent = visibleCount + (visibleCount === 1 ? ' Chapter' : ' Chapters');
+          }
+        });
+      });
+
+      // 5. Fullscreen Plate Zoom Loupe
+      var zoomImg = document.getElementById('zoomImg');
+      var modalCloseBtn = document.getElementById('modalCloseBtn');
+
+      function openZoom(src, alt) {
+        zoomImg.src = src;
+        zoomImg.alt = alt || 'Portfolio plate preview';
+        zoomModal.classList.add('is-open');
+        zoomModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeZoom() {
+        zoomModal.classList.remove('is-open');
+        zoomModal.setAttribute('aria-hidden', 'true');
+        if (!mobileMenu.classList.contains('is-open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      document.querySelectorAll('.zoomable').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openZoom(el.getAttribute('data-src'), el.getAttribute('data-alt'));
+        });
+      });
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeZoom);
+      if (zoomModal) {
+        zoomModal.addEventListener('click', function (e) {
+          if (e.target === zoomModal) closeZoom();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeZoom();
+          closeMenu();
+        }
+      });
+
+      // 6. Scroll Progress Hairline, Hero Photo Parallax & Ghost Word Parallax
+      var scrollProgress = document.getElementById('scrollProgress');
+      var heroPhotoImg = document.querySelector('#heroPhotoFrame img');
+      var ghostWord = document.getElementById('ghostWord');
+      var scrollTicking = false;
+
+      function updateOnScroll() {
+        var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (scrollProgress && docHeight > 0) {
+          scrollProgress.style.width = Math.min(100, (scrollTop / docHeight) * 100).toFixed(2) + '%';
+        }
+
+        if (!prefersReducedMotion) {
+          if (heroPhotoImg && scrollTop < 900) {
+            heroPhotoImg.style.transform = 'translateY(' + (scrollTop * 0.08).toFixed(1) + 'px) scale(1)';
+          }
+          if (ghostWord) {
+            var footer = document.getElementById('contact');
+            if (footer) {
+              var rect = footer.getBoundingClientRect();
+              ghostWord.style.transform = 'translateY(' + (rect.top * 0.16).toFixed(1) + 'px)';
+            }
+          }
+        }
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(updateOnScroll);
+          scrollTicking = true;
+        }
+      }, { passive: true });
+
+      // 7. Reveal deep-linked chapter immediately when opened via URL #hash
+      function revealHashTarget() {
+        if (!window.location.hash) return;
+        var target = document.getElementById(window.location.hash.slice(1));
+        if (target) {
+          target.classList.add('is-visible');
+          target.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+          setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+        }
+      }
+      revealHashTarget();
+      window.addEventListener('hashchange', revealHashTarget);
+    })();
+  </script>
+</body>
+</html>
